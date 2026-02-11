@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(160deg, #6a7bd1, #8f6ccf, #b57fcf);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= PLAYER CARD ================= */
+.player {
+  width: 400px;
+  max-height: 600px;          /* smaller proper size */
+  padding: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  /* visible in LIGHT MODE */
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.15);
+}
+
+.player h1 {
+  margin-bottom: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* ================= INPUTS ================= */
+input[type="file"],
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: rgba(255, 255, 255, 0.35);
+  color: #111827;
+}
+
+input::placeholder {
+  color: rgba(0,0,0,0.6);
+}
+
+/* ================= VISUALIZER (BALANCED SIZE) ================= */
+.visualizer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 70px;        /* reduced from large size */
+  margin: 12px 0;
+  gap: 10px;
+}
+
+.visualizer span {
+  width: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#ffffff,#e5e7eb);
+  transform-origin: bottom;
+  animation: beat 1s infinite ease-in-out;
+}
+.visualizer span{
+  animation-play-state: paused;
+}
+
+.visualizer.playing span{
+  animation-play-state: running;
+}
+
+/* balanced base heights */
+.visualizer span:nth-child(1) { height: 30px; }
+.visualizer span:nth-child(2) { height: 50px; }
+.visualizer span:nth-child(3) { height: 40px; }
+.visualizer span:nth-child(4) { height: 60px; }
+.visualizer span:nth-child(5) { height: 75px; }
+.visualizer span:nth-child(6) { height: 50px; }
+.visualizer span:nth-child(7) { height: 35px; }
+
+@keyframes beat {
+  0%,100% { transform: scaleY(.6); }
+  50% { transform: scaleY(1.15); }
+}
+/* ================= PLAYLIST ================= */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+li {
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.35);
+  transition: 0.3s;
+}
+
+li:hover {
+  background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+  color: #111827;
+}
+
+/* ================= CONTROLS ================= */
+.controls {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.controls button {
+  margin: 0 10px;
+  padding: 14px 18px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+  color: #111827;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(167,139,250,0.9);
+}
+
+/* ================= VOLUME ================= */
+label {
+  color: #111827;
+  font-weight: 500;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* ================= THEME BUTTON ================= */
+.theme-btn {
+  margin-top: 14px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 14px;
+  border: none;
+
+  background: linear-gradient(135deg, #7dd3fc, #f0abfc);
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+  background: linear-gradient(160deg, #0f172a, #1e1b4b, #312e81);
+}
+
+body.dark .player {
+  background: rgba(20, 20, 40, 0.7);
+  box-shadow:
+    0 0 40px rgba(99,102,241,0.35),
+    inset 0 0 30px rgba(255,255,255,0.05);
+}
+
+/* FIX text visibility */
+body.dark h1,
+body.dark label {
+  color: #ffffff;
+}
+
+body.dark li {
+  background: rgba(255,255,255,0.08);
+}
+
+body.dark li:hover {
+  background: linear-gradient(135deg, #60a5fa, #c084fc);
+  color: #fff;
+}
+
+body.dark .controls button {
+  background: linear-gradient(135deg, #60a5fa, #c084fc);
+  color: #fff;
+}
+
+body.dark .theme-btn {
+  background: linear-gradient(135deg, #60a5fa, #c084fc);
+  color: white;
+}

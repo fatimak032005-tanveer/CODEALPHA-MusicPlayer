@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="player">
+    <h1>🎧 Music Player</h1>
+
+    <input type="file" id="upload" accept="audio/*" multiple>
+
+    <input type="text" id="search" placeholder="Search song...">
+
+    <!-- 🎵 Visualizer -->
+    <div class="visualizer" id="visualizer">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="playlist"></ul>
+
+    <div class="controls">
+      <button onclick="prevSong()">⏮</button>
+      <button onclick="playPause()">▶ / ⏸</button>
+      <button onclick="nextSong()">⏭</button>
+    </div>
+
+    <label>Volume</label>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="0.7">
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 / ☀</button>
+
+    <audio id="audio"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
